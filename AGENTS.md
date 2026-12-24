@@ -11,7 +11,8 @@ Develop a PII classifier for structured healthcare database schemas using regula
 
 ## Local files and environment
 - Preserve the existing directory structure. Use the root `.venv` where suitable; verify the interpreter and dependencies before execution. Do not install packages without approval.
-- The likely current input is `pii_classification - training dataset/pii_training_dataset_final.csv` (16 December 2026, approximately 332 KB). Another file with the same name exists in `regulationflow_final_dataset/`. Verify the actual paths, headers and statistics before choosing the input; never choose solely by filename.
+- The user-designated final Healthcare training dataset is `pii_classification - training dataset/regulationflow_pii_training_dataset_final_v4.csv` (6,341 rows and eight columns). Verify the path, headers and statistics before use.
+- The two files named `pii_training_dataset_final.csv` are historical inputs, including the copy under `regulationflow_final_dataset/`.
 - User-confirmed baseline: 5,798 rows, three columns (`original_column_name`, `variation`, `schema_text`), 701 distinct original names, 5,528 distinct variations, 725 original-name rows with descriptions, 5,073 other variation rows without descriptions, zero exact duplicate rows, missing values or lost original-name/variation/data-type combinations after prior refinement. These figures are historical verification, not a substitute for inspecting the actual local file.
 - Preserve previous datasets and notebooks, including the original 6,037-row reviewed dataset and `Training_Dataset_Refinement.ipynb` if available. Do not overwrite, rename, move or delete them without explicit permission.
 
@@ -34,6 +35,8 @@ Do not start labelling until the manager approves the restructured dataset and t
 Expected master shape is 701 rows by 8 columns if each original name can receive consistent labels. Flag context-dependent and ambiguous cases. Do not force a label solely to meet the expected shape. Review category coverage, class imbalance, conflicting variation inputs and semantic accuracy. Keep sensitivity and confidentiality distinct. Consider deterministic mappings from category only when approved.
 
 ## Machine learning and evaluation
+The user confirmed that feature engineering will use the Healthcare v4, Education and Finance training datasets together. Start only after explicit user authorisation. Once authorised, verify the Education and Finance input paths, check that columns and label definitions align across all three datasets, and retain each row's source domain for evaluation.
+
 Do not begin feature engineering or model training prematurely. The grouped master is a review and maintenance representation; propose a separate per-variation ML dataframe that reflects inference-time feature availability. Avoid using canonical names or labels as leakage-prone features when they are unavailable at inference. Use group-aware splitting to keep related variants together and check identical inputs and conflicting labels across splits. Report per-class performance, macro F1, precision, recall and limitations, not just accuracy. Evaluate regex/ML integration and API/backend integration later when authorised.
 
 ## Working and safety rules
